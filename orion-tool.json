@@ -1,0 +1,103 @@
+{
+  "contract": 1,
+  "id": "benchmark",
+  "name": "Benchmark",
+  "summary": "Measures how fast your local LLMs run in LM Studio, Ollama or oMLX.",
+  "kind": "cli",
+  "repository": "https://github.com/orionplaybook/benchmark-local-llms",
+  "ctl": "bench",
+  "features": ["status", "models", "setup"],
+  "requires": { "arch": "any", "commands": ["python3"] },
+  "actions": [
+    {
+      "id": "list",
+      "title": "List models",
+      "description": "List the downloaded models, and which are benchmarked.",
+      "args": ["list", "--no-input"]
+    },
+    {
+      "id": "run-next",
+      "title": "Run next",
+      "description": "Benchmark the next model that is not benchmarked yet.",
+      "args": ["run", "--next", "--no-input"],
+      "long": true,
+      "params": [
+        { "name": "engine", "title": "Engine", "type": "string", "choices": ["lmstudio", "ollama", "omlx"],
+          "description": "Default: all." },
+        { "name": "reasoning", "title": "Reasoning", "type": "string", "choices": ["off", "high", "both"],
+          "description": "Default: both." },
+        { "name": "quick", "title": "Quick", "type": "boolean",
+          "description": "One repeat instead of three. Results are still saved." },
+        { "name": "dry-run", "title": "Dry run", "type": "boolean",
+          "description": "Only show which model it would be." }
+      ]
+    },
+    {
+      "id": "run",
+      "title": "Run all",
+      "description": "Benchmark every model that is not benchmarked yet.",
+      "args": ["run", "--no-input"],
+      "long": true,
+      "params": [
+        { "name": "model", "title": "Model", "type": "string", "positional": true,
+          "description": "Only this model. Default: all new ones. Other: part of a name or key." },
+        { "name": "engine", "title": "Engine", "type": "string", "choices": ["lmstudio", "ollama", "omlx"],
+          "description": "Default: all." },
+        { "name": "reasoning", "title": "Reasoning", "type": "string", "choices": ["off", "high", "both"],
+          "description": "Default: both." },
+        { "name": "limit", "title": "At most", "type": "integer",
+          "description": "Stop after this many models." },
+        { "name": "force", "title": "Re-test", "type": "boolean",
+          "description": "Also models already benchmarked." },
+        { "name": "quick", "title": "Quick", "type": "boolean",
+          "description": "One repeat instead of three. Results are still saved." },
+        { "name": "dry-run", "title": "Dry run", "type": "boolean",
+          "description": "Only show which models it would be." }
+      ]
+    },
+    {
+      "id": "show",
+      "title": "Show results",
+      "description": "Show the latest results of one model.",
+      "args": ["show"],
+      "params": [
+        { "name": "model", "title": "Model", "type": "string", "required": true, "positional": true,
+          "description": "Other: part of a name." }
+      ]
+    },
+    {
+      "id": "enrich",
+      "title": "Model info",
+      "description": "Collect public information about your models.",
+      "args": ["enrich", "--no-input"],
+      "long": true,
+      "params": [
+        { "name": "model", "title": "Model", "type": "string", "positional": true,
+          "description": "Default: all of them. Other: part of a name or key." },
+        { "name": "refresh", "title": "Refresh", "type": "boolean",
+          "description": "Also models already collected." },
+        { "name": "no-web", "title": "Hugging Face only", "type": "boolean",
+          "description": "No web search." }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "title": "Dashboard",
+      "description": "Open the dashboard with all the results in your browser.",
+      "args": ["dashboard"]
+    },
+    {
+      "id": "export",
+      "title": "Export",
+      "description": "Export the latest results.",
+      "args": ["export"],
+      "advanced": true,
+      "params": [
+        { "name": "csv", "title": "CSV file", "type": "string",
+          "description": "Path of a file for every run's summary." },
+        { "name": "latest", "title": "Latest as Markdown and JSON", "type": "boolean",
+          "description": "In data/latest. Always written without a CSV file." }
+      ]
+    }
+  ]
+}
